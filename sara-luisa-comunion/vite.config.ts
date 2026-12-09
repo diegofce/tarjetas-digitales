@@ -7,7 +7,7 @@ export default defineConfig({
   // GitHub Pages publica los "project sites" bajo `/<nombre-del-repositorio>/`.
   // Ajusta este valor si el repositorio real tiene un nombre distinto a
   // "sara-luisa-comunion" (ver docs/DEPLOYMENT.md).
-  base: process.env.NODE_ENV === 'production' ? '/sara-luisa-comunion/' : '/',
+  base: process.env.NODE_ENV === 'production' ? '/diegofce/tarjetas-digitales/' : '/',
   test: {
     environment: 'jsdom',
     globals: true,
