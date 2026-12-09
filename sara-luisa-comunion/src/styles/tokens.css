@@ -1,0 +1,40 @@
+/**
+ * Tokens de diseño: paleta de colores, tipografías y variables de ritmo
+ * visual para la invitación de Primera Comunión de Sara y Luisa.
+ *
+ * Paleta inspirada en invitaciones premium: rosa empolvado, rosa pastel,
+ * blanco marfil, champagne, dorado suave y verde salvia.
+ */
+:root {
+  /* Paleta */
+  --color-dusty-rose: #d9a9a3;
+  --color-pastel-pink: #f4d9d6;
+  --color-ivory: #fdf8f3;
+  --color-champagne: #f0e3cd;
+  --color-soft-gold: #c9a24b;
+  --color-soft-gold-light: #e6c877;
+  --color-sage-green: #93a789;
+  --color-text-primary: #3f332f;
+  --color-text-muted: #7a6a63;
+  --color-white-glow: #fffaf2;
+
+  /* Tipografía */
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-sans: 'Jost', 'Segoe UI', system-ui, sans-serif;
+
+  /* Superficies y sombras */
+  --shadow-soft: 0 12px 32px rgba(63, 51, 47, 0.12);
+  --shadow-gold: 0 0 24px rgba(201, 162, 75, 0.35);
+  --radius-lg: 24px;
+  --radius-md: 14px;
+
+  /* Ritmo */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+
+  color-scheme: light;
+}

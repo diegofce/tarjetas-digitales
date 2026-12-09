@@ -1,0 +1,95 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.butterfly {
+  position: absolute;
+  top: 70%;
+  left: calc(8% + var(--i) * 28%);
+  opacity: 0;
+  animation: drift-butterfly calc(9s + var(--i) * 2.4s) ease-in-out calc(var(--i) * 1.6s) infinite;
+  filter: drop-shadow(0 2px 3px rgba(63, 51, 47, 0.15));
+}
+
+.petal {
+  position: absolute;
+  top: -5%;
+  left: calc(5% + var(--i) * 22%);
+  width: 8px;
+  height: 11px;
+  border-radius: 70% 0 70% 0;
+  background: var(--color-pastel-pink);
+  opacity: 0;
+  animation: float-petal calc(11s + var(--i) * 2s) linear calc(var(--i) * 2.1s) infinite;
+}
+
+.sparkle {
+  position: absolute;
+  top: calc(15% + var(--i) * 11%);
+  left: calc(12% + var(--i) * 13%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-soft-gold-light);
+  box-shadow: 0 0 6px 1px var(--color-soft-gold-light);
+  animation: twinkle-sparkle calc(3.2s + var(--i) * 0.6s) ease-in-out calc(var(--i) * 0.5s) infinite;
+}
+
+@keyframes drift-butterfly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-4deg) scale(0.9);
+  }
+  15% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(14px, -46px) rotate(6deg) scale(1);
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-10px, -92px) rotate(-6deg) scale(0.9);
+  }
+}
+
+@keyframes float-petal {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, 320px) rotate(140deg);
+  }
+}
+
+@keyframes twinkle-sparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    display: none;
+  }
+}

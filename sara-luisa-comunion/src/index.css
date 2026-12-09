@@ -1,0 +1,5 @@
+/**
+ * Punto de entrada de estilos globales. Importa el sistema de diseño
+ * (tokens + reset) y expone utilidades mínimas usadas por `App.tsx`.
+ */
+@import './styles/global.css';

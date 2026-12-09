@@ -1,0 +1,60 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.card {
+  background: var(--color-white-glow);
+  border: 1px solid var(--color-champagne);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin-bottom: var(--space-xs);
+  background: linear-gradient(135deg, var(--color-champagne), var(--color-pastel-pink));
+  color: var(--color-soft-gold);
+}
+
+.cardTitle {
+  font-size: 20px;
+  color: var(--color-soft-gold);
+  margin-bottom: var(--space-xs);
+}
+
+.date {
+  font-weight: 600;
+}
+
+.time {
+  color: var(--color-text-muted);
+}
+
+.place {
+  margin-top: var(--space-xs);
+  font-family: var(--font-serif);
+}
+
+.city {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

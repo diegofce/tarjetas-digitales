@@ -1,0 +1,13 @@
+.invitation {
+  display: flex;
+  flex-direction: column;
+}
+
+.guestNotice {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  background: var(--color-champagne);
+  padding: 8px var(--space-sm);
+  margin: 0;
+}

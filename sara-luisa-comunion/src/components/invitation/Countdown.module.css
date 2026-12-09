@@ -1,0 +1,52 @@
+.grid {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-md);
+  background: var(--color-white-glow);
+  border: 1px solid var(--color-champagne);
+  box-shadow: var(--shadow-soft);
+}
+
+.value {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-soft-gold);
+  line-height: 1;
+}
+
+.label {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.pastMessage {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--color-soft-gold);
+}
+
+@media (max-width: 420px) {
+  .unit {
+    width: 64px;
+    height: 64px;
+  }
+
+  .value {
+    font-size: 22px;
+  }
+}
