@@ -10,7 +10,13 @@
 
    Esto es necesario porque GitHub Pages publica los *project sites* bajo `https://<usuario>.github.io/<repositorio>/`, y todos los assets (JS, CSS, fuentes) deben resolverse con ese prefijo.
 
-2. Agrega el archivo de música real en `public/audio/piano-instrumental.mp3` si ya lo tienes (ver Fase 2 / `MusicPlayer`). Si no lo agregas, el reproductor seguirá funcionando mostrando "Música aún no disponible": no es necesario para publicar.
+2. La música real ya está incluida en `public/musica/una-cancion-para-la-comunion.mp3` (ver la advertencia de licencia en `src/config/media.config.ts` y en el `README.md`); no hace falta agregar nada para publicar.
+
+## Rutas de imágenes/música y el `base` de GitHub Pages (importante)
+
+GitHub Pages publica los *project sites* bajo `https://<usuario>.github.io/<repositorio>/`, no en la raíz del dominio. Vite reescribe automáticamente las rutas de `index.html` y de los módulos importados (`import img from './foo.png'`) para anteponer ese prefijo, **pero no puede reescribir cadenas de texto comunes** como `'/imagenes/angel.png'` escritas a mano en el código: para Vite son solo texto, no una referencia a un archivo.
+
+Por eso, en [`src/config/media.config.ts`](../src/config/media.config.ts) **todas** las rutas de `public/` se construyen con el helper `withBasePath(...)`, que antepone `import.meta.env.BASE_URL` (en producción, `/sara-luisa-comunion/`; en desarrollo, `/`). Si agregas una nueva imagen o pista de audio, usa siempre `withBasePath('imagenes/...')`/`withBasePath('musica/...')` — nunca una ruta literal con `/` inicial — o las imágenes se verán rotas en GitHub Pages (aunque funcionen perfectamente en `npm run dev`, donde `BASE_URL` es `/` y el error pasa desapercibido).
 
 ## Opción A — GitHub Pages con GitHub Actions (recomendado, incluido en este repo)
 
