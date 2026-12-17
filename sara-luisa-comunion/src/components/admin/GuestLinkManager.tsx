@@ -90,11 +90,8 @@ export function GuestLinkManager() {
                 <code>{url}</code>
               </td>
               <td>
-                <Button variant="ghost" icon={<Copy size={14} aria-hidden="true" />} onClick={() => handleCopy(`${guest.id}-link`, url)}>
-                  {copiedId === `${guest.id}-link` ? 'Copiado' : 'Copiar enlace'}
-                </Button>
-                <Button variant="ghost" icon={<Copy size={14} aria-hidden="true" />} onClick={() => handleCopy(`${guest.id}-message`, buildGuestMessage(guest, url))}>
-                  {copiedId === `${guest.id}-message` ? 'Copiado' : 'Copiar mensaje'}
+                <Button variant="ghost" icon={<Copy size={14} aria-hidden="true" />} onClick={() => handleCopy(guest.id, buildGuestMessage(guest, url))}>
+                  {copiedId === guest.id ? 'Copiado' : 'Copiar mensaje'}
                 </Button>
               </td>
             </tr>

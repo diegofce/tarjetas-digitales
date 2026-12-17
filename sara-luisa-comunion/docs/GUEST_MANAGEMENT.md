@@ -38,7 +38,7 @@ Visita `/?admin=1` (localmente: `http://localhost:5173/?admin=1`). Esta herramie
 Desde ahí puedes:
 
 - Ajustar la **URL base de publicación** (por defecto toma la URL actual del navegador; en producción debe ser la URL real de GitHub Pages, p. ej. `https://usuario.github.io/sara-luisa-comunion/`).
-- **Copiar enlace** o **Copiar mensaje** para copiar un texto de invitación con su enlace individual (usa la Clipboard API).
+- **Copiar mensaje** para copiar un texto de invitación con su enlace individual (usa la Clipboard API).
 - **Exportar CSV** con columnas `id, nombre, maxInvitados, maxConfirmado, enlace`, listo para compartir por WhatsApp uno a uno.
 
 ## Advertencia de privacidad (obligatoria)
