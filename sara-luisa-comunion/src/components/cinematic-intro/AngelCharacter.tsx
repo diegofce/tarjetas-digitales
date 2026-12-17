@@ -26,10 +26,10 @@ export function AngelCharacter({ groupRef }: AngelCharacterProps) {
       </defs>
       <image
         href={mediaConfig.angelImageSrc}
-        x="-20"
-        y="-20"
-        width="40"
-        height="40"
+        x="-25"
+        y="-25"
+        width="50"
+        height="50"
         filter="url(#angel-glow)"
         preserveAspectRatio="xMidYMid meet"
       />

@@ -15,7 +15,7 @@ export interface MusicPlayerProps {
  * reproducir/pausar, silenciar y ajustar el volumen manualmente.
  */
 export function MusicPlayer({ music }: MusicPlayerProps) {
-  const { audioRef, availability, isPlaying, volume, isMuted, togglePlayback, toggleMute, setVolume, onError } = music
+  const { audioRef, availability, isPlaying, volume, isMuted, togglePlayback, toggleMute, setVolume, onError, onPlay, onPause } = music
   const isDisabled = availability !== 'available'
 
   return (
@@ -69,7 +69,7 @@ export function MusicPlayer({ music }: MusicPlayerProps) {
           `audioRef.current` sería `null` justo cuando se intenta reproducir
           automáticamente. `preload="auto"` además adelanta la descarga
           para que esa primera reproducción sea instantánea. */}
-      <audio ref={audioRef} src={mediaConfig.musicSrc} loop preload="auto" onError={onError} />
+      <audio ref={audioRef} src={mediaConfig.musicSrc} loop preload="auto" onError={onError} onPlay={onPlay} onPause={onPause} />
     </div>
   )
 }

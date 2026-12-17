@@ -23,9 +23,8 @@ export const eventConfig: EventConfig = {
     cityLine: 'Ipiales, Nariño, Colombia',
   },
   reception: {
-    name: 'Recepción',
-    address: 'Carrera 6ta C # 28-150, Ipiales, Nariño, Colombia',
-    cityLine: 'Ipiales, Nariño, Colombia',
+    name: 'Estadero Primaveral',
+    mapsUrl: 'https://maps.app.goo.gl/AXsBMVATBNH9gnB1A',
   },
   receptionDescription: 'Almuerzo',
   whatsappNumber: '+573163817361',

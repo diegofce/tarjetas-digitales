@@ -48,13 +48,26 @@ export function useBackgroundMusic() {
     if (audioRef.current) audioRef.current.volume = isMuted ? 0 : volume
   }, [volume, isMuted])
 
+  useEffect(() => {
+    const pauseOnHide = () => {
+      if (document.hidden) audioRef.current?.pause()
+    }
+    const pauseOnPageHide = () => audioRef.current?.pause()
+
+    document.addEventListener('visibilitychange', pauseOnHide)
+    window.addEventListener('pagehide', pauseOnPageHide)
+    return () => {
+      document.removeEventListener('visibilitychange', pauseOnHide)
+      window.removeEventListener('pagehide', pauseOnPageHide)
+    }
+  }, [])
+
   const play = () => {
     const audio = audioRef.current
-    if (!audio) return
+    if (!audio || document.hidden) return
 
     audio
       .play()
-      .then(() => setIsPlaying(true))
       .catch(() => {
         // Puede ser rechazada si el navegador no reconoce el gesto como
         // válido; el usuario puede reintentar desde el widget flotante.
@@ -80,6 +93,14 @@ export function useBackgroundMusic() {
     setIsPlaying(false)
   }
 
+  const handlePlay = () => {
+    if (document.hidden) {
+      audioRef.current?.pause()
+      return
+    }
+    setIsPlaying(true)
+  }
+
   return {
     audioRef,
     availability,
@@ -92,6 +113,8 @@ export function useBackgroundMusic() {
     toggleMute,
     setVolume: handleVolumeChange,
     onError: handleError,
+    onPlay: handlePlay,
+    onPause: () => setIsPlaying(false),
   }
 }
 

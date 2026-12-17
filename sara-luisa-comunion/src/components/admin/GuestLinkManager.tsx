@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Copy, Download } from 'lucide-react'
 import { guests } from '../../data/guests'
 import { eventConfig } from '../../config/event.config'
-import { buildGuestLink, copyToClipboard } from '../../services/linkGenerator'
+import { buildGuestLink, buildGuestMessage, copyToClipboard } from '../../services/linkGenerator'
 import { buildGuestLinksCsv, downloadTextFile } from '../../services/csvExport'
 import { Button } from '../common/Button'
 import styles from './GuestLinkManager.module.css'
@@ -20,14 +20,16 @@ import styles from './GuestLinkManager.module.css'
 export function GuestLinkManager() {
   const [baseUrl, setBaseUrl] = useState(eventConfig.baseUrl)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const [copyError, setCopyError] = useState(false)
 
   const links = useMemo(() => guests.map((guest) => ({ guest, url: buildGuestLink(guest, baseUrl) })), [baseUrl])
 
   const pendingConfirmationCount = guests.filter((guest) => !guest.maxGuestsConfirmed).length
 
-  const handleCopy = async (id: string, url: string) => {
-    const didCopy = await copyToClipboard(url)
+  const handleCopy = async (id: string, text: string) => {
+    const didCopy = await copyToClipboard(text)
     setCopiedId(didCopy ? id : null)
+    setCopyError(!didCopy)
     if (didCopy) window.setTimeout(() => setCopiedId((current) => (current === id ? null : current)), 1800)
   }
 
@@ -39,7 +41,7 @@ export function GuestLinkManager() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1>Generador de enlaces — Primera Comunión de Sara y Luisa</h1>
-        <p>Herramienta administrativa local. No es pública ni requiere confirmarse como segura.</p>
+        <p>Esta herramienta no tiene autenticación; la lista de invitados es visible en el sitio publicado.</p>
         {pendingConfirmationCount > 0 ? (
           <p className={styles.warning}>
             {pendingConfirmationCount} invitación(es) tienen el número de acompañantes pendiente de confirmar con la
@@ -63,6 +65,7 @@ export function GuestLinkManager() {
           Exportar CSV
         </Button>
       </div>
+      {copyError ? <p role="alert">No se pudo copiar. Revisa los permisos del portapapeles.</p> : null}
 
       <table className={styles.table}>
         <thead>
@@ -87,8 +90,11 @@ export function GuestLinkManager() {
                 <code>{url}</code>
               </td>
               <td>
-                <Button variant="ghost" icon={<Copy size={14} aria-hidden="true" />} onClick={() => handleCopy(guest.id, url)}>
-                  {copiedId === guest.id ? 'Copiado' : 'Copiar'}
+                <Button variant="ghost" icon={<Copy size={14} aria-hidden="true" />} onClick={() => handleCopy(`${guest.id}-link`, url)}>
+                  {copiedId === `${guest.id}-link` ? 'Copiado' : 'Copiar enlace'}
+                </Button>
+                <Button variant="ghost" icon={<Copy size={14} aria-hidden="true" />} onClick={() => handleCopy(`${guest.id}-message`, buildGuestMessage(guest, url))}>
+                  {copiedId === `${guest.id}-message` ? 'Copiado' : 'Copiar mensaje'}
                 </Button>
               </td>
             </tr>

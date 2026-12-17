@@ -27,6 +27,11 @@ export function generateAllGuestLinks(baseUrl: string = eventConfig.baseUrl): Ge
   return guests.map((guest) => ({ guest, url: buildGuestLink(guest, baseUrl) }))
 }
 
+/** Prepara el texto para compartir junto con el enlace personalizado. */
+export function buildGuestMessage(guest: Guest, url: string): string {
+  return `Hola, ${guest.honorific ? `${guest.honorific} ` : ''}${guest.name}. Tenemos el honor de invitarte a una ceremonia muy especial. Para conocer los detalles, abre el siguiente enlace:\n${url}`
+}
+
 /**
  * Copia un texto al portapapeles usando la Clipboard API.
  * Devuelve `false` en lugar de lanzar una excepción cuando el navegador

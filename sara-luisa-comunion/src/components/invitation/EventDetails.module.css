@@ -53,6 +53,13 @@
   margin-bottom: var(--space-sm);
 }
 
+.receptionOrnament {
+  width: 120px;
+  height: 32px;
+  color: var(--color-soft-gold);
+  margin: var(--space-xs) 0 var(--space-sm);
+}
+
 @media (max-width: 640px) {
   .grid {
     grid-template-columns: 1fr;

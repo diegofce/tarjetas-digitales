@@ -20,7 +20,7 @@ export function PhotoShowcase() {
   const [celebrantA, celebrantB] = eventConfig.celebrantsNames
 
   return (
-    <SectionContainer id="sara-y-luisa" className={styles.section} eyebrow="Nuestras protagonistas">
+    <SectionContainer id="sara-y-luisa" className={styles.section} eyebrow="Nuestras protagonistas" ambientButterflies={false}>
       <div className={styles.sectionInner}>
         <AmbientDecorations butterflyCount={3} petalCount={3} sparkleCount={5} className={styles.ambientLayer} />
 

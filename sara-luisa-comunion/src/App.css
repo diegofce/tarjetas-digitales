@@ -11,3 +11,32 @@
   padding: 8px var(--space-sm);
   margin: 0;
 }
+
+.envelopeOrnament {
+  width: 120px;
+  height: 90px;
+  color: var(--color-soft-gold);
+  margin-bottom: var(--space-sm);
+  animation: envelope-float 4s ease-in-out infinite;
+}
+
+.envelopeSparkle {
+  fill: var(--color-soft-gold-light);
+}
+
+.envelopeMessage {
+  max-width: 480px;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+@keyframes envelope-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelopeOrnament {
+    animation: none;
+  }
+}

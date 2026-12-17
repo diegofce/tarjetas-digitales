@@ -30,8 +30,8 @@ export interface EventConfig {
   timeLabel: string
   /** Lugar y dirección de la ceremonia religiosa. */
   ceremony: EventLocation
-  /** Lugar y dirección de la recepción posterior a la ceremonia. */
-  reception: EventLocation
+  /** Lugar de la recepción y enlace de ubicación confirmado por la familia. */
+  reception: { name: string; mapsUrl: string }
   /** Descripción breve de la recepción (p. ej. "Almuerzo"). */
   receptionDescription: string
   /** Número de WhatsApp oficial para confirmar asistencia, en formato internacional sin signos. */

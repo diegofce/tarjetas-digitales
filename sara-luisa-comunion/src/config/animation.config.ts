@@ -24,7 +24,7 @@ export const animationConfig = {
     /** Segundos en que se desvanece la escena (fotografía del santuario) tras el destello. */
     transitionDuration: 0.6,
     /** Segundos que el título permanece visible antes de continuar automáticamente a la invitación. */
-    autoAdvanceDelay: 2.6,
+    autoAdvanceDelay: 5,
   },
   /** Permite a un usuario con "reduce motion" saltar la cinemática manualmente. */
   allowSkip: true,

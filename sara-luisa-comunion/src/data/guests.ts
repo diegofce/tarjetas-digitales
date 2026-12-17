@@ -3,7 +3,7 @@ import type { Guest } from '../types/guest.types'
 /**
  * Registro oficial de invitados a la Primera Comunión de Sara y Luisa Chacón.
  *
- * Origen: lista de invitados entregada por la familia (19 registros/grupos
+ * Origen: lista de invitados entregada por la familia (20 registros/grupos
  * familiares). Los nombres fueron corregidos ortográficamente respecto al
  * texto original (tildes y errores de tipeo), conservando el significado.
  *
@@ -73,6 +73,14 @@ export const guests: Guest[] = [
     id: 'TUL3AC',
     name: 'Angie Camila Tulcán',
     honorific: 'Srta.',
+    maxGuests: 1,
+    maxGuestsConfirmed: true,
+    invitationStatus: 'pendiente',
+  },
+  {
+    id: 'LOP2DL',
+    name: 'Daniel López',
+    honorific: 'Joven',
     maxGuests: 1,
     maxGuestsConfirmed: true,
     invitationStatus: 'pendiente',

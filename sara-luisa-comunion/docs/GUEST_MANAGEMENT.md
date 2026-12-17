@@ -17,7 +17,7 @@ interface Guest {
 }
 ```
 
-El registro real vive en [`src/data/guests.ts`](../src/data/guests.ts): 19 invitaciones (personas o grupos familiares), construidas a partir de la lista oficial entregada por la familia, con la ortografía corregida. Dos registros (`Richard Vallejos`) existen porque la familia confirmó que son personas distintas, no un duplicado. Las cantidades de "Claudia Ximena Guevara" (3 personas) y "Óscar Guevara" (4 personas) también fueron confirmadas directamente por la familia; ningún registro queda hoy con `maxGuestsConfirmed: false`.
+El registro real vive en [`src/data/guests.ts`](../src/data/guests.ts): 20 invitaciones (personas o grupos familiares), construidas a partir de la lista oficial entregada por la familia, con la ortografía corregida. Angie Camila Tulcán conserva su enlace original y se añadió Daniel López. Dos registros (`Richard Vallejos`) existen porque la familia confirmó que son personas distintas, no un duplicado. Las cantidades de "Claudia Ximena Guevara" (3 personas) y "Óscar Guevara" (4 personas) también fueron confirmadas directamente por la familia; ningún registro queda hoy con `maxGuestsConfirmed: false`.
 
 > **Importante:** `maxGuests` es cuántas personas cubre *ese enlace*, no el total de asistentes del evento. Si en algún momento no se conoce ese número con certeza, debe quedar `maxGuestsConfirmed: false` junto con una nota explicando qué falta confirmar — nunca se debe inventar una cifra.
 
@@ -33,12 +33,12 @@ El registro real vive en [`src/data/guests.ts`](../src/data/guests.ts): 19 invit
 
 ## Generar y compartir enlaces
 
-Visita `/?admin=1` (localmente: `http://localhost:5173/?admin=1`). Esta es la "herramienta administrativa local" mencionada en la especificación: **no tiene autenticación ni es parte de la experiencia pública**, solo evita construir los enlaces a mano.
+Visita `/?admin=1` (localmente: `http://localhost:5173/?admin=1`). Esta herramienta **no tiene autenticación y es accesible en el sitio publicado**; solo evita construir los enlaces a mano.
 
 Desde ahí puedes:
 
 - Ajustar la **URL base de publicación** (por defecto toma la URL actual del navegador; en producción debe ser la URL real de GitHub Pages, p. ej. `https://usuario.github.io/sara-luisa-comunion/`).
-- **Copiar** el enlace individual de cada invitado (usa la Clipboard API).
+- **Copiar enlace** o **Copiar mensaje** para copiar un texto de invitación con su enlace individual (usa la Clipboard API).
 - **Exportar CSV** con columnas `id, nombre, maxInvitados, maxConfirmado, enlace`, listo para compartir por WhatsApp uno a uno.
 
 ## Advertencia de privacidad (obligatoria)

@@ -32,7 +32,7 @@ Esta separación cumple el requisito de que "la lógica de animación debe estar
 4. **Rastro de partículas**: cada partícula recorre la misma trayectoria con un retraso escalonado y se desvanece, simulando una estela dorada.
 5. **Llegada**: el ángel llega a la puerta real de la fotografía, el balanceo se detiene y aparece el pequeño destello de impacto (`ImpactSparkle`).
 6. **Destello de pantalla completa**: un `<div>` HTML (no SVG, para garantizar que cubra el 100% del viewport sin importar el recorte del `preserveAspectRatio` del SVG) hace un "flash cut" rápido (~0.5 s), bajo el cual la fotografía se desvanece.
-7. **Revelación**: el título ("Un día de fe, amor y bendiciones" / "Primera Comunión" / nombres / fecha) aparece con una transición CSS y, tras `animationConfig.reveal.autoAdvanceDelay` (2.6 s), la invitación se revela automáticamente.
+7. **Revelación**: el título ("Un día de fe, amor y bendiciones" / "Primera Comunión" / nombres / fecha) aparece con una transición CSS y, tras `animationConfig.reveal.autoAdvanceDelay` (5 s), la invitación se revela automáticamente.
 
 Todos los tiempos están centralizados en [`src/config/animation.config.ts`](../src/config/animation.config.ts); todas las rutas de imágenes/música en [`src/config/media.config.ts`](../src/config/media.config.ts).
 
@@ -49,6 +49,7 @@ Implementados con **animaciones CSS (`@keyframes`)**, no con GSAP ni una librer�
 - Destellos: puntos dorados que titilan (`opacity`/`scale`).
 - **Importante:** el contenedor de `AmbientDecorations` debe ser lo bastante grande como para que la trayectoria de vuelo (hasta ~92 px de desplazamiento) quepa sin quedar recortada por su propio `overflow: hidden` ni tapada por elementos con mayor `z-index` (como ocurría antes en `PhotoShowcase`, donde el contenedor era del tamaño del marco de la foto); por eso ahí cubre toda la sección, no solo el marco.
 - Cantidades acotadas por defecto para no sobrecargar ni distraer de los textos o la fotografía.
+- Las secciones de la invitación incorporan mariposas; la sección de la fotografía conserva su capa ambiental propia.
 - Se omiten completamente si el usuario tiene activado `prefers-reduced-motion: reduce`.
 
 ## Accesibilidad y control del usuario
